@@ -7,3 +7,6 @@ _site/
 # Ruby / Bundler
 .bundle/
 vendor/
+
+# Node / Tailwind build tooling (the compiled assets/tailwind.css IS committed)
+node_modules/
