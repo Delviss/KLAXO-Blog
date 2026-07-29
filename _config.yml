@@ -40,8 +40,3 @@ exclude:
   - vendor
   - .github
   - node_modules
-  # Tailwind build tooling — only the compiled assets/tailwind.css ships.
-  - package.json
-  - package-lock.json
-  - tailwind.config.js
-  - src
