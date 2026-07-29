@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#ffffff"/>
+  <!-- Speedometer arc (Klaxo orange) -->
+  <path d="M14 44 A22 22 0 0 1 55 24" fill="none" stroke="#f28500" stroke-width="6" stroke-linecap="round"/>
+  <!-- Needle -->
+  <line x1="38" y1="40" x2="54" y2="20" stroke="#f28500" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="38" cy="40" r="4" fill="#1f1f1f"/>
+  <!-- K wordmark -->
+  <path d="M12 14 h7 v14 l12 -14 h9 l-13 15 l14 19 h-9 l-10 -14 l-3 3 v11 h-7 z" fill="#1f1f1f"/>
+</svg>

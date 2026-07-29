@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.klaxo.eu/#organization",
+      "name": "Klaxo GmbH",
+      "alternateName": ["Klaxo", "Klaxo Rent a Car", "Klaxo Blog"],
+      "url": "https://www.klaxo.eu/",
+      "logo": "https://blog.klaxo.eu/favicon.svg",
+      "email": "media@klaxo.eu",
+      "areaServed": ["Munich", "Bavaria", "Germany", "Austria", "Switzerland"],
+      "address": {"@type": "PostalAddress", "addressLocality": "Munich", "addressRegion": "Bavaria", "addressCountry": "DE"},
+      "sameAs": ["https://www.klaxo.eu/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://blog.klaxo.eu/#website",
+      "name": "Klaxo Blog",
+      "alternateName": ["Klaxo Travel Blog", "Blog Klaxo"],
+      "url": "https://blog.klaxo.eu/",
+      "description": "Car rental advice, scenic drives and travel guides from Munich and Bavaria by Klaxo.",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://www.klaxo.eu/#organization"},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {"@type": "EntryPoint", "urlTemplate": "https://blog.klaxo.eu/travel-blog.html?q={search_term_string}"},
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://blog.klaxo.eu/#blog",
+      "name": "Klaxo Blog",
+      "url": "https://blog.klaxo.eu/",
+      "publisher": {"@id": "https://www.klaxo.eu/#organization"},
+      "inLanguage": "en"
+    }
+  ]
+}

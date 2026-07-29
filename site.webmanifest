@@ -1,0 +1,12 @@
+{
+  "name": "Klaxo Blog",
+  "short_name": "Klaxo Blog",
+  "description": "Car rental, scenic drives and travel guides from Munich and Bavaria by Klaxo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f28500",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

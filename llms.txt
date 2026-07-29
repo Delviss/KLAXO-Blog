@@ -1,0 +1,20 @@
+# Klaxo Blog
+
+> The official blog of Klaxo (Klaxo Rent a Car / Klaxo GmbH), a premium car rental company based in Munich, Bavaria, Germany. The blog publishes car rental advice, scenic driving routes, alpine transfer guides, group-travel tips and sustainable-mobility content for Munich, Bavaria, Austria and Switzerland.
+
+- Site: https://blog.klaxo.eu/
+- Parent company / booking: https://www.klaxo.eu/
+- Contact: media@klaxo.eu
+- Location: Munich, Bavaria, Germany
+
+## Articles
+- [The Ultimate Guide to Car Rental in Munich (2026)](https://blog.klaxo.eu/car-rental-munich-guide-2026.html): Airport vs city pickup, fleet, documents, cross-border driving and local tips.
+- [Top 5 Hidden Coastal Drives in Bavaria](https://blog.klaxo.eu/coastal-drives.html): Five cinematic lakeside driving routes with rental tips.
+- [5 Fairytale Day Trips from Munich](https://blog.klaxo.eu/day-trips-from-munich.html): Neuschwanstein, Salzburg, Hallstatt, Rothenburg and Linderhof.
+- [Seamless Alpine Transfers: Munich to Austria & Switzerland](https://blog.klaxo.eu/alpine-transfers.html): Ski shuttle and transfer routes to Kitzbühel, St. Anton, Zell am See, St. Moritz and the Dolomites.
+- [Luxury & Group Travel: Mercedes V-Class Rentals in Munich](https://blog.klaxo.eu/v-class-group-travel.html): Why the V-Class is the top choice for group travel.
+- [Sustainable Mobility in Bavaria: Hybrid & Electric Rentals](https://blog.klaxo.eu/sustainable-mobility.html): Toyota Corolla Hybrid and Tesla Model 3 eco road trips.
+
+## Index
+- [Travel Blog — all articles](https://blog.klaxo.eu/travel-blog.html)
+- [About Klaxo](https://blog.klaxo.eu/about.html)
