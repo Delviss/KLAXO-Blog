@@ -1,37 +1,36 @@
 # Reviews Widget Backup
 
-Stores the custom-built reviews widget so we can revert if the JotForm hosted
-widget stops being free.
+Stores the previous custom-built reviews widget so we can revert if the JotForm
+hosted widget stops being free.
 
-## Current arrangement
+## Current state
 
-- **Homepage (`index.html`)** — keeps the original **custom Tripadvisor reviews
-  widget** (`#reviews` section: 5.0 Tripadvisor badge + genuine guest
-  testimonials + gallery mosaic), plus a "Read all reviews" link to the reviews
-  page. The Tripadvisor reviews are real and stay here.
-- **Reviews page (`reviews.html`)** — a dedicated page, opened from the header
-  "Reviews" nav link, that shows **all reviews via the JotForm widget**:
+The **JotForm reviews widget appears on every page** of the site (homepage,
+article pages, the dedicated `reviews.html`, and Jekyll-rendered pages via
+`_layouts/default.html`). The old custom Tripadvisor widget has been removed
+completely — only the JotForm widget is shown live.
 
-  ```html
-  <div id="JFWebsiteWidget-019fad826dd070008159fedfc5550a042f21"></div>
-  <script src="https://www.jotform.com/website-widgets/embed/019fad826dd070008159fedfc5550a042f21"></script>
-  ```
+The widget markup, used on every page inside a `REVIEWS WIDGET (JotForm)`
+marker block:
 
-  It lives in `reviews.html` between the `REVIEWS WIDGET (JotForm)` marker
-  comments.
+```html
+<div id="JFWebsiteWidget-019fad826dd070008159fedfc5550a042f21"></div>
+<script src="https://www.jotform.com/website-widgets/embed/019fad826dd070008159fedfc5550a042f21"></script>
+```
 
 ## Backup contents
 
-`custom-widget.html` holds the original "REVIEWS + GALLERY" section verbatim
-(Tripadvisor badge + testimonial cards + gallery mosaic), as it was before this
-work. It currently still matches what's live on the homepage.
+`custom-widget.html` holds the original hand-built "REVIEWS + GALLERY" section
+verbatim (Tripadvisor 5.0 rating badge + genuine guest testimonials from Juan &
+Maximilian + gallery mosaic). This is the widget that used to live on the
+homepage before the JotForm migration.
 
-## How to revert (drop JotForm entirely)
+## How to revert to the custom widget
 
-If JotForm is no longer free and you want to remove it:
+If JotForm is no longer free:
 
-1. In `reviews.html`, delete the JotForm `<section>` between the
-   `REVIEWS WIDGET (JotForm)` marker comments (or replace it with the markup in
-   `custom-widget.html`).
-2. Optionally point the header "Reviews" link back to `index.html#reviews` on
-   every page and delete `reviews.html`.
+1. In each page, delete the `<section>` between the `REVIEWS WIDGET (JotForm)`
+   marker comments. Pages with the widget: `index.html`, `reviews.html`, every
+   article page, and `_layouts/default.html` (covers `blog.html` + posts).
+2. To bring back the original homepage widget, paste the markup from
+   `custom-widget.html` into `index.html` where the JotForm section was.
