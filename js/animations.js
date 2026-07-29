@@ -48,31 +48,16 @@
     const fill = document.querySelector("[data-scroll-progress]");
     if (!fill) return;
 
-    // Cache the layout-dependent max scroll so the scroll handler never reads
-    // scrollHeight/innerHeight per frame (that forces a synchronous reflow).
-    let max = 0;
-    const measure = function () {
+    const update = function () {
       const doc = document.documentElement;
-      max = (doc.scrollHeight || 0) - window.innerHeight;
-    };
-    // rAF-coalesce writes: at most one style write per animation frame.
-    let ticking = false;
-    const paint = function () {
-      ticking = false;
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const max = (doc.scrollHeight || 0) - window.innerHeight;
       const pct = max > 0 ? Math.min(100, Math.max(0, (scrollTop / max) * 100)) : 0;
       fill.style.width = pct.toFixed(2) + "%";
     };
-    const onScroll = function () {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(paint);
-      }
-    };
-    measure();
-    paint();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", function () { measure(); onScroll(); });
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
   }
 
   /* -------------------------------------------------- */
@@ -107,13 +92,10 @@
       },
     });
 
-    // Only animate GPU-composited properties (transform/opacity) during scrub.
-    // letter-spacing was animated here previously; it is not compositable and
-    // forced a full layout reflow on every scroll frame — the main scroll jank.
     if (titleTop) {
       tl.to(titleTop, {
         x: function () { return window.innerWidth < 768 ? "-60vw" : "-45vw"; },
-        force3D: true,
+        letterSpacing: "0.04em",
         ease: "power2.inOut",
       }, 0);
       tl.to(titleTop, { opacity: 0, ease: "power1.in", duration: 0.4 }, 0.5);
@@ -121,13 +103,13 @@
     if (titleBottom) {
       tl.to(titleBottom, {
         x: function () { return window.innerWidth < 768 ? "60vw" : "45vw"; },
-        force3D: true,
+        letterSpacing: "0.04em",
         ease: "power2.inOut",
       }, 0);
       tl.to(titleBottom, { opacity: 0, ease: "power1.in", duration: 0.4 }, 0.5);
     }
     if (image) {
-      tl.to(image, { scale: 1.18, force3D: true, ease: "power2.in" }, 0);
+      tl.to(image, { scale: 1.18, ease: "power2.in" }, 0);
     }
     if (overlay) {
       tl.to(overlay, { opacity: 1, ease: "power1.in" }, 0);
