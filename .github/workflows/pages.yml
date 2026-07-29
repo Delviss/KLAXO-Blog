@@ -28,6 +28,12 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build Tailwind CSS
+        run: npm ci && npm run build:css
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
