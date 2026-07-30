@@ -57,6 +57,10 @@
     .animate-reveal { animation: slideUpFade 0.8s ease-out forwards; }
     .btn-premium-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .btn-premium-transition:hover { filter: brightness(1.1); transform: scale(1.02); }
+    .image-premium-hover { transition: all .5s ease; }
+    .image-premium-hover:hover { filter: brightness(1.05) contrast(1.05); transform: scale(1.02); }
+    /* Neutral fill behind photography so slow/blocked loads never flash white. */
+    .img-frame { background-color: #ddc1ae; background-image: linear-gradient(135deg, #ddc1ae 0%, #ffeadd 100%); }
 </style>
 </head>
 <body class="bg-surface font-body-md text-on-surface">
@@ -168,7 +172,10 @@
 </header>
 
 <!-- Hero -->
-<section class="relative bg-zinc-900 text-white py-32 px-margin-edge overflow-hidden" data-hero-scrub>
+<section class="relative bg-zinc-900 text-white py-24 sm:py-32 px-4 sm:px-6 md:px-margin-edge overflow-hidden" data-hero-scrub>
+<img data-hero-image class="absolute inset-0 w-full h-full object-cover object-center will-change-transform" src="https://images.pexels.com/photos/96448/pexels-photo-96448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Cars sweeping through the hairpin bends of a mountain pass road beneath heavy clouds." fetchpriority="high" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-r from-zinc-950/95 via-zinc-950/80 to-zinc-950/35 pointer-events-none"></div>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-zinc-950/50 pointer-events-none"></div>
 <div data-hero-overlay aria-hidden class="absolute inset-0 bg-black/0 pointer-events-none" style="opacity: 0;"></div>
 <div data-hero-card class="max-w-container-max mx-auto relative z-10 will-change-transform">
 <div class="inline-block bg-primary-container text-white px-3 py-1 text-label-bold font-label-bold uppercase mb-4">About the Blog</div>
@@ -177,10 +184,22 @@
 <span data-hero-title-bottom class="block will-change-transform">fueled by Klaxo.</span>
 </h1>
 <p class="font-body-lg text-body-lg text-white/80 mt-6 max-w-3xl">Klaxo Travel Tips is the official editorial companion to <a href="https://www.klaxo.eu/" class="text-orange-400 underline hover:text-orange-300">klaxo.eu</a> — a curated journal for drivers exploring Europe in style.</p>
+<div class="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
+<span class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full pl-3 pr-4 py-2">
+<span class="material-symbols-outlined text-primary-container text-lg">route</span>
+<span class="font-['Space_Grotesk'] font-semibold text-sm text-white">Routes driven first</span>
+</span>
+<span class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full pl-3 pr-4 py-2">
+<span class="material-symbols-outlined text-primary-container text-lg">directions_car</span>
+<span class="font-['Space_Grotesk'] font-semibold text-sm text-white">Real Klaxo fleet</span>
+</span>
+<span class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full pl-3 pr-4 py-2">
+<span class="material-symbols-outlined text-primary-container text-lg">public</span>
+<span class="font-['Space_Grotesk'] font-semibold text-sm text-white">Across Europe</span>
+</span>
 </div>
-<div data-hero-image class="absolute -right-12 -bottom-12 opacity-10 will-change-transform">
-<span class="material-symbols-outlined text-[320px] text-primary-container" style="font-variation-settings: 'FILL' 1;">speed</span>
 </div>
+<span class="absolute bottom-3 right-4 z-10 text-[10px] uppercase tracking-widest text-white/40 font-['Space_Grotesk']">Photo: Pexels</span>
 </section>
 
 <!-- Mission -->
@@ -190,46 +209,138 @@
 <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg leading-tight mb-4 sm:mb-6 flex items-center"><span class="speed-line"></span> Our Mission</h2>
 <p class="font-body-lg text-base sm:text-body-lg text-on-surface-variant leading-relaxed mb-4 sm:mb-6">Every great trip begins with a great drive. We exist to help travelers across Europe discover hidden roads, smarter routes, and rental experiences worth remembering — all built on the premium Klaxo fleet.</p>
 <p class="font-body-md text-body-md mb-6">From alpine passes in Bavaria to coastal sweeps along the Adriatic, our editors and contributing journalists cover the practical and the inspirational: itineraries, fleet recommendations, border-crossing tips, fuel and EV-charging guides, and the unmissable detours.</p>
+<figure data-reveal>
+<div class="overflow-hidden rounded-xl border border-outline-variant img-frame">
+<img class="w-full h-56 sm:h-72 md:h-[380px] object-cover image-premium-hover" src="https://images.pexels.com/photos/13512047/pexels-photo-13512047.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="A dark SUV cruising a quiet mountain road with peaks rising on either side." loading="lazy" decoding="async"/>
+</div>
+<figcaption class="mt-3 flex items-start gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-base shrink-0">photo_camera</span>
+<span>Every route we publish gets driven before it gets recommended — pass roads included.</span>
+</figcaption>
+</figure>
 </div>
 
 <div>
 <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg leading-tight mb-4 sm:mb-6 flex items-center"><span class="speed-line"></span> What You'll Find Here</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-<a href="index.html" class="block p-5 sm:p-6 bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
-<span class="material-symbols-outlined text-primary-container text-3xl mb-3">tips_and_updates</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6" data-reveal>
+<a href="index.html" class="group block overflow-hidden bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
+<div class="relative h-40 sm:h-44 overflow-hidden img-frame">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.pexels.com/photos/8828439/pexels-photo-8828439.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A travel notebook, compass and paper map spread out for route planning." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+<span class="material-symbols-outlined absolute bottom-3 left-3 w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center text-xl">tips_and_updates</span>
+</div>
+<div class="p-5 sm:p-6">
 <h3 class="font-headline-md text-lg sm:text-xl md:text-headline-md mb-2">Travel Tips</h3>
 <p class="text-on-surface-variant text-sm">In-depth guides for the best European driving routes.</p>
+</div>
 </a>
-<a href="https://www.klaxo.eu/packages" class="block p-5 sm:p-6 bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
-<span class="material-symbols-outlined text-primary-container text-3xl mb-3">map</span>
+<a href="https://www.klaxo.eu/packages" class="group block overflow-hidden bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
+<div class="relative h-40 sm:h-44 overflow-hidden img-frame">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.pexels.com/photos/210459/pexels-photo-210459.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Neuschwanstein Castle standing above the forested Bavarian foothills." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+<span class="material-symbols-outlined absolute bottom-3 left-3 w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center text-xl">map</span>
+</div>
+<div class="p-5 sm:p-6">
 <h3 class="font-headline-md text-lg sm:text-xl md:text-headline-md mb-2">Destinations</h3>
 <p class="text-on-surface-variant text-sm">Curated sightseeing packages from klaxo.eu.</p>
+</div>
 </a>
-<a href="https://www.klaxo.eu/#rental" class="block p-5 sm:p-6 bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
-<span class="material-symbols-outlined text-primary-container text-3xl mb-3">directions_car</span>
+<a href="https://www.klaxo.eu/#rental" class="group block overflow-hidden bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
+<div class="relative h-40 sm:h-44 overflow-hidden img-frame">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.pexels.com/photos/13101559/pexels-photo-13101559.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Two car keys resting on the leather seat of a premium vehicle." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+<span class="material-symbols-outlined absolute bottom-3 left-3 w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center text-xl">directions_car</span>
+</div>
+<div class="p-5 sm:p-6">
 <h3 class="font-headline-md text-lg sm:text-xl md:text-headline-md mb-2">Rent a Car</h3>
 <p class="text-on-surface-variant text-sm">Browse the Klaxo premium rental fleet.</p>
+</div>
 </a>
-<a href="https://www.klaxo.eu/#fleet" class="block p-5 sm:p-6 bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
-<span class="material-symbols-outlined text-primary-container text-3xl mb-3">garage</span>
+<a href="https://www.klaxo.eu/#fleet" class="group block overflow-hidden bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary-container transition">
+<div class="relative h-40 sm:h-44 overflow-hidden img-frame">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.pexels.com/photos/9139588/pexels-photo-9139588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A line-up of premium cars parked under warm lighting in a modern garage." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+<span class="material-symbols-outlined absolute bottom-3 left-3 w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center text-xl">garage</span>
+</div>
+<div class="p-5 sm:p-6">
 <h3 class="font-headline-md text-lg sm:text-xl md:text-headline-md mb-2">Fleet Guide</h3>
 <p class="text-on-surface-variant text-sm">Compare vehicles for your next adventure.</p>
+</div>
 </a>
 </div>
 </div>
 
 <div>
+<h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg leading-tight mb-4 sm:mb-6 flex items-center"><span class="speed-line"></span> Where the Road Takes Us</h2>
+<p class="font-body-md text-body-md mb-6">A snapshot of the drives our editors are covering right now — alpine switchbacks, Adriatic coastline, fairytale detours and the cities in between.</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" data-reveal>
+<figure class="group relative overflow-hidden rounded-xl aspect-[3/4] img-frame">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.pexels.com/photos/19299983/pexels-photo-19299983.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Aerial view of a road winding through the bare high alps in Austria." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+<figcaption class="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+<span class="block text-[10px] font-bold tracking-[0.2em] uppercase text-primary-container">Route</span>
+<span class="block font-['Space_Grotesk'] font-bold text-white text-sm sm:text-base leading-tight">Alpine Passes</span>
+</figcaption>
+</figure>
+<figure class="group relative overflow-hidden rounded-xl aspect-[3/4] img-frame">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.pexels.com/photos/10484746/pexels-photo-10484746.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A narrow road curving along a cliff high above a blue sea." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+<figcaption class="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+<span class="block text-[10px] font-bold tracking-[0.2em] uppercase text-primary-container">Route</span>
+<span class="block font-['Space_Grotesk'] font-bold text-white text-sm sm:text-base leading-tight">Coastal Sweeps</span>
+</figcaption>
+</figure>
+<figure class="group relative overflow-hidden rounded-xl aspect-[3/4] img-frame">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.pexels.com/photos/3358880/pexels-photo-3358880.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Neuschwanstein Castle seen across the Bavarian hills." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+<figcaption class="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+<span class="block text-[10px] font-bold tracking-[0.2em] uppercase text-primary-container">Detour</span>
+<span class="block font-['Space_Grotesk'] font-bold text-white text-sm sm:text-base leading-tight">Bavarian Castles</span>
+</figcaption>
+</figure>
+<figure class="group relative overflow-hidden rounded-xl aspect-[3/4] img-frame">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.pexels.com/photos/4213371/pexels-photo-4213371.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Marienplatz in Munich with the New Town Hall towering over the square." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+<figcaption class="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+<span class="block text-[10px] font-bold tracking-[0.2em] uppercase text-primary-container">Base</span>
+<span class="block font-['Space_Grotesk'] font-bold text-white text-sm sm:text-base leading-tight">Munich &amp; Beyond</span>
+</figcaption>
+</figure>
+</div>
+<p class="mt-4 text-xs text-outline">Imagery courtesy of Pexels contributors.</p>
+</div>
+
+<div>
 <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg leading-tight mb-4 sm:mb-6 flex items-center"><span class="speed-line"></span> Editorial Standards</h2>
+<div class="grid grid-cols-1 sm:grid-cols-5 gap-5 sm:gap-6 items-center" data-reveal>
+<div class="sm:col-span-2 overflow-hidden rounded-xl border border-outline-variant img-frame">
+<img class="w-full h-48 sm:h-full sm:aspect-[4/5] object-cover image-premium-hover" src="https://images.pexels.com/photos/7235892/pexels-photo-7235892.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A planner, notebook and travel accessories laid out on a desk while a trip is mapped out." loading="lazy" decoding="async"/>
+</div>
+<div class="sm:col-span-3">
 <p class="font-body-md text-body-md mb-4">Articles are written by working travel journalists and verified by the Klaxo operations team. Routes are driven before they're recommended, and rental advice reflects the real-world fleet available at <a href="https://www.klaxo.eu/" class="text-primary underline">klaxo.eu</a>.</p>
+<ul class="space-y-2 text-sm text-on-surface-variant">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary-container text-base shrink-0">check_circle</span>Driven and photographed on location, not desk-researched.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary-container text-base shrink-0">check_circle</span>Fleet and pricing details checked against live availability.</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary-container text-base shrink-0">check_circle</span>Guides revisited each season as roads and rules change.</li>
+</ul>
+</div>
+</div>
 </div>
 </article>
 
 <aside class="lg:col-span-4 space-y-6 lg:space-y-gutter">
 <div class="lg:sticky lg:top-28 space-y-6 lg:space-y-gutter">
-<div class="bg-primary-container p-6 sm:p-8 rounded-xl text-white">
+<div class="bg-primary-container rounded-xl text-white overflow-hidden">
+<div class="relative h-36 sm:h-44 img-frame">
+<img class="w-full h-full object-cover" src="https://images.pexels.com/photos/20212558/pexels-photo-20212558.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A silver premium SUV parked outdoors, ready for collection." loading="lazy" decoding="async"/>
+<div aria-hidden class="absolute inset-0 bg-primary-container/30 mix-blend-multiply"></div>
+<div aria-hidden class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-primary-container to-transparent"></div>
+</div>
+<div class="p-6 sm:p-8 pt-4 sm:pt-5">
 <h4 class="font-headline-md text-xl sm:text-2xl md:text-headline-md mb-3 leading-tight">Ready to drive?</h4>
 <p class="text-white/90 mb-5 sm:mb-6 text-sm sm:text-base">Reserve your premium rental directly at klaxo.eu.</p>
 <a href="https://www.klaxo.eu/#rental" class="block w-full bg-zinc-900 text-white py-3 rounded text-center font-label-bold text-label-bold uppercase btn-premium-transition">Rent Now</a>
+</div>
 </div>
 <div class="bg-white border border-outline-variant p-5 sm:p-6 rounded-xl">
 <h4 class="font-headline-md text-xl sm:text-2xl md:text-headline-md mb-3">Get in touch</h4>
@@ -349,6 +460,14 @@
 </div>
 </div>
 </footer>
+<script>
+    /* Photography is served from the Pexels CDN. If a file ever fails to load,
+       hide the broken image so the .img-frame gradient shows through instead. */
+    document.addEventListener("error", function (e) {
+      var el = e.target;
+      if (el.tagName === "IMG" && el.src.indexOf("images.pexels.com") !== -1) el.style.display = "none";
+    }, true);
+</script>
 <!-- GSAP + ScrollTrigger (HeroScrub-inspired animations) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
