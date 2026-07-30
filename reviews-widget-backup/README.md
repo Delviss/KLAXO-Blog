@@ -25,6 +25,10 @@ verbatim (Tripadvisor 5.0 rating badge + genuine guest testimonials from Juan &
 Maximilian + gallery mosaic). This is the widget that used to live on the
 homepage before the JotForm migration.
 
+`google-reviews.js` is the self-contained floating Google review badge (a
+bottom-left card that opened a panel of real 5-star Google reviews). It was
+removed from the live pages because it duplicated the JotForm widget.
+
 ## How to revert to the custom widget
 
 If JotForm is no longer free:
@@ -34,3 +38,7 @@ If JotForm is no longer free:
    article page, and `_layouts/default.html` (covers `blog.html` + posts).
 2. To bring back the original homepage widget, paste the markup from
    `custom-widget.html` into `index.html` where the JotForm section was.
+3. To bring back the floating Google badge instead, move `google-reviews.js`
+   into `js/` and add `<script src="js/google-reviews.js" defer></script>`
+   before `</body>`. Its reviews, rating and links are configured in the
+   `KLAXO_REVIEWS_CONFIG` block at the top of the file.
