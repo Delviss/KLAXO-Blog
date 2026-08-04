@@ -7,15 +7,58 @@ Disallow: /js/
 Disallow: /.git/
 Disallow: /*.json$
 
+# Preview assets must stay crawlable: og:image and the icon set are fetched by
+# link-preview crawlers and by Google, and a Disallow here silently kills cards.
+Allow: /images/og/
+Allow: /icons/
+Allow: /favicon.ico
+Allow: /favicon.svg
+Allow: /apple-touch-icon.png
+Allow: /site.webmanifest
+
 # Specific bot permissions
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Link-preview crawlers. These fetch the raw HTML and the og:image only; they do
+# not execute JavaScript. Named explicitly so a future tightening of the
+# wildcard group cannot break rich previews by accident.
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: facebookcatalog
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 # Sitemap location
 Sitemap: https://www.klaxo.eu/sitemap.xml
-
-# Crawl delay for respectful crawling
-Crawl-delay: 1

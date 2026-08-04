@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Klaxo">
+  <title>Klaxo</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <path d="M 188.08 295.32 A 134.00 134.00 0 0 1 455.92 295.32" fill="none" stroke="#EF7C00" stroke-width="42"/>
+  <polygon points="58.00,156.00 114.00,156.00 114.00,444.00 58.00,444.00" fill="#212121"/>
+  <polygon points="114.00,300.00 190.00,156.00 246.00,156.00 170.00,300.00" fill="#212121"/>
+  <polygon points="114.00,300.00 190.00,444.00 246.00,444.00 170.00,300.00" fill="#212121"/>
+  <polygon points="319.63,318.96 473.11,175.16 471.18,172.86 302.92,299.04" fill="#212121"/>
+  <circle cx="322" cy="300" r="46" fill="none" stroke="#212121" stroke-width="26"/>
+</svg>
